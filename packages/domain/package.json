@@ -1,0 +1,23 @@
+{
+  "name": "@retake/domain",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').copyFileSync('src/policies/pdf-worker.cjs', 'dist/policies/pdf-worker.cjs')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/s3-request-presigner": "^3.1194.0",
+    "@retake/contracts": "*",
+    "fast-xml-parser": "^5.12.1",
+    "mongoose": "^8.15.0",
+    "pdfjs-dist": "^4.10.38",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/yauzl": "^2.10.3"
+  }
+}

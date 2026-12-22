@@ -1,0 +1,98 @@
+.reflective-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  perspective: 900px;
+  color: #f4f4f5;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reflective-card__body {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--rc-radius, 20px);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.025) 36%,
+      rgba(12, 13, 18, 0.92) 70%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+  box-shadow:
+    0 24px 48px -22px rgba(0, 0, 0, 0.85),
+    0 8px 18px -10px rgba(0, 0, 0, 0.6);
+  transform: rotateX(var(--rc-rotate-x, 0deg)) rotateY(var(--rc-rotate-y, 0deg));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
+  will-change: transform;
+}
+
+/* Brushed metal micro-grain */
+.reflective-card__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+/* Moving metallic softbox sheen + cursor glare */
+.reflective-card__sheen {
+  position: absolute;
+  inset: -40%;
+  z-index: 1;
+  background:
+    radial-gradient(
+      360px circle at var(--rc-gx, 50%) var(--rc-gy, 50%),
+      rgba(255, 255, 255, calc(0.18 * var(--rc-glare, 0))) 0%,
+      rgba(255, 255, 255, calc(0.06 * var(--rc-glare, 0))) 35%,
+      transparent 70%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 34%,
+      rgba(255, 255, 255, calc(0.12 * var(--rc-glare, 0))) 48%,
+      rgba(255, 255, 255, calc(0.04 * var(--rc-glare, 0))) 56%,
+      transparent 70%
+    );
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.reflective-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.reflective-card__rim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  transition: box-shadow 0.25s ease;
+}
+
+.reflective-card:hover .reflective-card__rim {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}

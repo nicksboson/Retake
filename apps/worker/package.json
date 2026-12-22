@@ -1,0 +1,23 @@
+{
+  "name": "@retake/worker",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/worker.js",
+  "scripts": {
+    "dev": "tsx watch src/worker.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/worker.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@retake/contracts": "*",
+    "@retake/domain": "*",
+    "bullmq": "^5.66.0",
+    "dotenv": "^16.5.0",
+    "groq-sdk": "^1.6.0",
+    "ioredis": "^5.6.1",
+    "pino": "^9.6.0",
+    "zod": "^3.25.76"
+  }
+}

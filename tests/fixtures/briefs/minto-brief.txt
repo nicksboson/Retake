@@ -1,0 +1,9 @@
+Show the Minto bottle in the first three seconds.
+
+Say SAVE20 aloud.
+
+Display SAVE20 on screen.
+
+End with 'Shop today'.
+
+Keep the ad under 45 seconds.

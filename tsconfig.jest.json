@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@retake/contracts": ["./packages/contracts/src/index.ts"],
+      "@retake/domain": ["./packages/domain/src/index.ts"],
+      "@retake/api/*": ["./apps/api/src/*"],
+      "@retake/worker/*": ["./apps/worker/src/*"]
+    }
+  },
+  "include": ["packages/**/*.ts", "apps/api/**/*.ts", "apps/worker/**/*.ts", "tests/**/*.ts"]
+}
